@@ -133,6 +133,16 @@
     color:var(--accent);
   }
   .controls{display:flex;gap:8px;flex-wrap:wrap;}
+  .video-intro{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:4px;
+    padding:18px 20px 16px;
+    margin-bottom:28px;
+  }
+  .video-intro .eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  .video-intro video{display:block;width:100%;max-width:880px;height:auto;aspect-ratio:16/9;background:var(--bg);border:1px solid var(--border);border-radius:3px;}
+  .video-intro p{margin:10px 0 0;font-size:13.5px;color:var(--ink-soft);}
   .ctrl-btn{
     font-family:var(--font-mono);
     font-size:12px;
@@ -407,13 +417,20 @@
     <div class="doc-fields">
       <div><span class="zh">文件編號</span><span class="en">Document No.</span><b>Note_Eng_TTR</b></div>
       <div><span class="zh">作者</span><span class="en">Author</span><b>@MasaTu</b></div>
-      <div><span class="zh">版次更新</span><span class="en">Revision Updated</span><b>2026-12-21 15:27</b></div>
+      <div><span class="zh">版次更新</span><span class="en">Revision Updated</span><b>2026-12-21 15:48</b></div>
       <div><span class="zh">生效日期</span><span class="en">Effective Date</span><b><span class="zh">待核准</span><span class="en">Pending approval</span></b></div>
       <div><span class="zh">適用範圍</span><span class="en">Scope</span><b><span class="zh">WT / CP ↔ FT 跨站測項</span><span class="en">WT/CP ↔ FT cross-stage items</span></b></div>
       <div><span class="zh">分類</span><span class="en">Classification</span><b><span class="zh">內部使用</span><span class="en">Internal use</span></b></div>
       <div><span class="zh">下次覆核</span><span class="en">Next Review</span><b><span class="zh">依 Pilot 週期而定</span><span class="en">Per pilot cycle</span></b></div>
     </div>
   </header>
+
+  <div class="video-intro" id="video">
+    <div class="eyebrow"><span class="zh">影片導讀 · 約 6 分鐘</span><span class="en">Video walkthrough · about 6 min</span></div>
+    <div class="zh"><video controls preload="none" playsinline poster="videos/poster_zh.jpg" aria-label="SOP 中文導讀影片"><source src="videos/sop_video_zh.mp4" type="video/mp4"></video></div>
+    <div class="en"><video controls preload="none" playsinline poster="videos/poster_en.jpg" aria-label="SOP video walkthrough in English"><source src="videos/sop_video_en.mp4" type="video/mp4"></video></div>
+    <p><span class="zh">13 個段落帶過 Phase 0–7、§11 自適應測試與 §12 片上量測；旁白為 AI 語音，字幕已內嵌於畫面。切換語言會切到對應語言的影片。</span><span class="en">13 short scenes covering Phase 0–7, §11 adaptive test and §12 on-chip measurement. AI voiceover with captions built into the picture. Switching the language switches to the video in that language.</span></p>
+  </div>
 
   <details class="toc-m">
     <summary><span class="zh">目錄</span><span class="en">Contents</span></summary>
@@ -3242,8 +3259,8 @@
   </div>
 
   <footer class="doc-end">
-    <span class="zh">半導體跨站測試覆蓋優化 SOP · 版次更新於 2026-12-21 15:27</span>
-    <span class="en">Semiconductor Cross-Stage Test Coverage Optimization SOP · Revision updated 2026-12-21 15:27</span>
+    <span class="zh">半導體跨站測試覆蓋優化 SOP · 版次更新於 2026-12-21 15:48</span>
+    <span class="en">Semiconductor Cross-Stage Test Coverage Optimization SOP · Revision updated 2026-12-21 15:48</span>
   </footer>
 </div>
 
@@ -3307,6 +3324,7 @@
     root.setAttribute('lang', l === 'en' ? 'en' : 'zh-Hant');
     document.title = l === 'en' ? 'Semiconductor Cross-Stage Test Coverage Optimization SOP' : '半導體跨站測試覆蓋優化 SOP';
     langBtn.textContent = l === 'en' ? '中文' : 'EN';
+    document.querySelectorAll('.video-intro video').forEach(function(v){ if(!v.paused) v.pause(); });
   }
   applyLang(savedLang);
   langBtn.addEventListener('click', function(){

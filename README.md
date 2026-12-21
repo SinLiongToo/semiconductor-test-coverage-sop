@@ -13,6 +13,7 @@
   - **Phase 4–6**：風險分級（Tier A/B/C）、Pilot 導入與 SPC 監控、正式變更與回退機制
   - **§11 WT 自適應測試（Adaptive Test）**：產品成熟度分類（NPI／Ramp／Mature）、分區良率與 bin Pareto、分區定義（同心環／邊緣距離／扇區／列行帶／shot 位置）、CQC 位置鎖定區、sentinel wafer／monitor die 執行機制、樣本數設計與 escape 預算
   - 附錄：可直接複製到 Excel 的範本欄位（測試對應矩陣、決策紀錄）、公式參考卡、延伸標準
+- [`videos/`](./videos/) — 約 6 分鐘的導讀影片（中文 `sop_video_zh.mp4`／英文 `sop_video_en.mp4`，AI 旁白、字幕內嵌），嵌在 `index.html` 頁首，依語言切換顯示對應版本
 
 ## 怎麼用
 
